@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Aurelia Mobile",
+    "slug": "aurelia-mobile",
+    "scheme": "aurelia",
+    "platforms": ["ios", "android"],
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "assetBundlePatterns": ["**/*"],
+    "ios": { "supportsTablet": true },
+    "android": { "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png" } }
+  }
+}
