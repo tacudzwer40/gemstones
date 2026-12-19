@@ -55,7 +55,7 @@ export default function MissionPage() {
               assets on earth — with integrity at every step.&rdquo;
             </p>
             <footer className="mt-6 text-sm text-gold">
-              Tatenda Mpofu &amp; Rumbidzai Chikomo · Co-Founders
+              Romio Charles Tembo &amp; Luckmore Chikove · Co-Founders
             </footer>
           </blockquote>
         </Reveal>

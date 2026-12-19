@@ -1,56 +1,68 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHero } from "@/components/layout/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { CTA } from "@/components/sections/cta";
+import { StoneVisual } from "@/components/products/stone-visual";
+import { Badge } from "@/components/ui/badge";
+import { readDb } from "@/lib/server/store";
 import { cn } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
-  title: "Gallery",
-  description: "A visual tour of Aurelia's gold, gemstones and operations.",
+  title: "Stone Gallery",
+  description: "A visual showcase of Bold Minerals's certified gemstones and gold assets.",
 };
 
-const items = [
-  { label: "Gold Bars", gradient: "from-gold/40 via-amber-600/20 to-transparent", span: "md:col-span-2 md:row-span-2" },
-  { label: "Emerald", gradient: "from-emerald/40 via-emerald-dark/20 to-transparent", span: "" },
-  { label: "Diamond", gradient: "from-sky-400/40 via-white/10 to-transparent", span: "" },
-  { label: "Ruby", gradient: "from-rose-600/40 via-red-500/20 to-transparent", span: "md:col-span-2" },
-  { label: "Sapphire", gradient: "from-blue-600/40 via-indigo-500/20 to-transparent", span: "" },
-  { label: "Gold Nuggets", gradient: "from-yellow-600/40 via-gold/20 to-transparent", span: "" },
-  { label: "Tanzanite", gradient: "from-violet-600/40 via-purple-500/20 to-transparent", span: "md:col-span-2" },
-  { label: "The Vault", gradient: "from-silver/30 via-white/5 to-transparent", span: "" },
-];
-
 export default function GalleryPage() {
+  const db = readDb();
+  const stones = db.stones.filter((s) => s.published);
+
   return (
     <>
       <PageHero
-        eyebrow="Gallery"
+        eyebrow="Visual Vault"
         breadcrumbs={[{ label: "Gallery" }]}
         title={
           <>
-            A visual tour of our <span className="text-gold-gradient">assets</span>
+            A visual tour of our <span className="text-gold-gradient">gemstones</span>
           </>
         }
-        description="Explore the gold, gemstones and operations that define the Aurelia collection."
+        description="Inspect our certified emeralds, diamonds, rubies, sapphires, tanzanite, and precious bullion reserves."
       />
 
       <section className="container-luxe py-8">
-        <div className="grid auto-rows-[200px] grid-cols-2 gap-4 md:grid-cols-4">
-          {items.map((item, i) => (
-            <Reveal key={item.label} index={i % 4} className={item.span}>
-              <div
+        <div className="grid auto-rows-[240px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {stones.map((stone, i) => (
+            <Reveal key={stone.id} index={i % 3}>
+              <Link
+                href={`/products/${stone.slug}`}
                 className={cn(
-                  "group relative h-full w-full overflow-hidden rounded-3xl bg-gradient-to-br shadow-luxe",
-                  item.gradient,
+                  "group relative block h-full w-full overflow-hidden rounded-3xl bg-gradient-to-br shadow-luxe border border-white/10 transition-all hover:border-gold/40",
+                  stone.gradient,
                 )}
               >
-                <div className="absolute inset-0 bg-obsidian/20 transition-colors group-hover:bg-obsidian/10" />
-                <div className="absolute inset-0 flex items-end p-5">
-                  <span className="font-serif text-lg font-semibold text-ivory drop-shadow">
-                    {item.label}
-                  </span>
+                <StoneVisual
+                  type={stone.type}
+                  name={stone.name}
+                  imageUrl={stone.imageUrl}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent" />
+                <div className="absolute left-4 top-4">
+                  <Badge variant={stone.category === "gemstones" ? "emerald" : "gold"}>
+                    {stone.type}
+                  </Badge>
                 </div>
-              </div>
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <div className="font-serif text-lg font-semibold text-ivory group-hover:text-gold transition-colors">
+                    {stone.name}
+                  </div>
+                  <div className="mt-1 text-xs text-ivory-dim">
+                    {stone.purity} · {stone.priceIndicator}
+                  </div>
+                </div>
+              </Link>
             </Reveal>
           ))}
         </div>

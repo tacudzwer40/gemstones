@@ -4,8 +4,8 @@ import { Ban, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Access denied",
-  description: "Your account has been suspended from accessing Aurelia.",
+  title: "Access Permanently Removed",
+  description: "Your access to the Bold Minerals community and platform has been permanently removed.",
 };
 
 export default function BannedPage() {
@@ -16,14 +16,14 @@ export default function BannedPage() {
           <Ban className="size-8" />
         </div>
         <h1 className="mt-6 font-serif text-3xl font-semibold text-ivory sm:text-4xl">
-          Access denied
+          Community Access Permanently Removed
         </h1>
-        <p className="mt-4 text-lg text-ivory-dim">
-          Your account has been permanently suspended and access to Aurelia has been denied across the platform.
+        <p className="mt-4 text-base leading-relaxed text-ivory-dim">
+          Your account has been permanently removed from the Bold Minerals Investor Community by an administrator. Re-registration and login access are permanently disabled for this email.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button asChild variant="outline">
-            <Link href="/contact">Contact support</Link>
+            <Link href="/products">View Gemstone Showcase</Link>
           </Button>
           <Button asChild>
             <Link href="/">Return home</Link>
@@ -31,7 +31,7 @@ export default function BannedPage() {
         </div>
         <div className="mt-8 flex items-center justify-center gap-2 text-sm text-ivory-dim">
           <ShieldAlert className="size-4 text-red-300" />
-          This action is intended for security and compliance enforcement.
+          Permanent community removal enforced across all sessions.
         </div>
       </div>
     </main>

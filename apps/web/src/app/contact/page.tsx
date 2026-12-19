@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/forms/contact-form";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with the Aurelia advisory team in Mutare, Zimbabwe.",
+  description: "Get in touch with the Bold Minerals advisory team in Mutare, Zimbabwe.",
 };
 
 export default function ContactPage() {
@@ -19,7 +19,7 @@ export default function ContactPage() {
             Speak with an <span className="text-gold-gradient">advisor</span>
           </>
         }
-        description="Leave your details and our team in Mutare will be in touch. Your message is sent directly and confidentially to the Aurelia advisory team."
+        description="Leave your details and our team in Mutare will be in touch. Your message is sent directly and confidentially to the Bold Minerals advisory team."
       />
 
       <section className="container-luxe pb-16">

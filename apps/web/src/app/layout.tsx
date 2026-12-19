@@ -1,23 +1,23 @@
-import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "./providers";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { AnnouncementBar } from "@/components/layout/announcement-bar";
+import { MaintenanceGate } from "@/components/layout/maintenance-gate";
+import { InteractionTracker } from "@/components/analytics/interaction-tracker";
 import { OrganizationJsonLd } from "@/components/seo/structured-data";
 import { site } from "@/lib/site";
+import { readDb } from "@/lib/server/store";
+import { getAuthResolution } from "@/lib/server/auth";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+export const dynamic = "force-dynamic";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
+// Show the full desktop layout on all devices (no mobile layout switch).
+export const viewport: Viewport = {
+  width: 1280,
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -27,12 +27,12 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: [
-    "gold investment",
     "gemstone investment",
-    "buy gold bars",
+    "emerald investment",
+    "ruby investment",
+    "sapphire",
     "diamonds",
-    "emerald",
-    "precious metals",
+    "gold investment",
     "international investors",
   ],
   openGraph: {
@@ -51,23 +51,36 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const db = readDb();
+  const auth = await getAuthResolution();
+  const isAdmin = auth.user?.role === "admin";
+
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${playfair.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <body
         className="min-h-dvh bg-obsidian text-ivory antialiased"
         suppressHydrationWarning
       >
         <OrganizationJsonLd />
         <Providers>
+          <InteractionTracker />
+          <AnnouncementBar
+            enabled={db.settings.announcementEnabled}
+            text={db.settings.announcementText}
+          />
           <SiteHeader />
-          <main className="relative">{children}</main>
+          <main className="relative">
+            <MaintenanceGate
+              enabled={db.settings.maintenanceMode}
+              movedToUrl={db.settings.movedToUrl}
+              isAdmin={isAdmin}
+            >
+              {children}
+            </MaintenanceGate>
+          </main>
           <SiteFooter />
         </Providers>
       </body>

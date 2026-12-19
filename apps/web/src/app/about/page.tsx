@@ -10,7 +10,7 @@ import { stats } from "@/lib/data";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Aurelia is an international gold and gemstone investment house built on trust, transparency and ethical sourcing.",
+    "Bold Minerals is an international gold and gemstone investment house built on trust, transparency and ethical sourcing.",
 };
 
 const values = [
@@ -33,7 +33,7 @@ export default function AboutPage() {
             A house built on <span className="text-gold-gradient">trust &amp; rarity</span>
           </>
         }
-        description="Aurelia connects clients with carefully sourced gold and diamonds from Zimbabwe, with a focus on integrity, stewardship and long-term value."
+        description="Bold Minerals connects clients with carefully sourced gold and diamonds from Zimbabwe, with a focus on integrity, stewardship and long-term value."
       />
 
       <section className="container-luxe py-12">
@@ -55,7 +55,7 @@ export default function AboutPage() {
             />
             <div className="flex flex-col gap-4 text-base leading-relaxed text-ivory-dim">
               <p>
-                Founded in Zimbabwe and rooted in Mutare, Aurelia serves clients across
+                Founded in Zimbabwe and rooted in Mutare, Bold Minerals serves clients across
                 Africa and international markets with a focus on raw gold and diamonds.
                 We specialise in verified precious assets that preserve wealth and offer
                 long-term resilience.
@@ -66,7 +66,7 @@ export default function AboutPage() {
                 guidance backed by a dedicated advisory team.
               </p>
               <p>
-                Aurelia was co-founded by two Zimbabweans with a shared vision for ethical
+                Bold Minerals was co-founded by two Zimbabweans with a shared vision for ethical
                 and transparent investment opportunities in raw gold and diamonds.
               </p>
             </div>

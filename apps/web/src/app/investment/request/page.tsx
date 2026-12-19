@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
@@ -51,7 +52,9 @@ export default function InvestmentRequestPage() {
             </div>
           </Reveal>
           <Reveal index={1}>
-            <InvestmentRequestForm />
+            <Suspense fallback={<div className="rounded-3xl glass p-8 text-sm text-ivory-dim">Loading form...</div>}>
+              <InvestmentRequestForm />
+            </Suspense>
           </Reveal>
         </div>
       </section>

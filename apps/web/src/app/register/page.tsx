@@ -5,7 +5,7 @@ import { RegisterForm } from "@/components/auth/register-form";
 
 export const metadata: Metadata = {
   title: "Open an account",
-  description: "Create your Aurelia investor account.",
+  description: "Create your Bold Minerals investor account.",
 };
 
 export default function RegisterPage() {

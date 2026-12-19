@@ -25,7 +25,7 @@ export async function generateMetadata({
 
 const body = [
   "Global demand for tangible stores of value continues to accelerate as investors seek resilience against macroeconomic uncertainty. Precious metals and certified gemstones remain among the most enduring hedges available to international portfolios.",
-  "At Aurelia, every asset we offer is ethically sourced and independently certified, held in allocated and fully insured vaults. This institutional-grade approach gives our investors confidence that their holdings are secure, transparent and liquid.",
+  "At Bold Minerals, every asset we offer is ethically sourced and independently certified, held in allocated and fully insured vaults. This institutional-grade approach gives our investors confidence that their holdings are secure, transparent and liquid.",
   "Looking ahead, we expect continued strength across the precious-asset class, underpinned by central-bank accumulation, constrained supply and growing appetite among family offices and private investors alike.",
 ];
 

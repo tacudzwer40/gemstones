@@ -5,7 +5,7 @@ import { LoginForm } from "@/components/auth/login-form";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Access your Aurelia investor dashboard.",
+  description: "Access your Bold Minerals investor dashboard.",
 };
 
 export default function LoginPage() {
@@ -15,7 +15,7 @@ export default function LoginPage() {
       subtitle="Sign in to access your account or the admin portal"
       footer={
         <>
-          New to Aurelia?{" "}
+          New to Bold Minerals?{" "}
           <Link href="/register" className="text-gold hover:underline">
             Open an account
           </Link>

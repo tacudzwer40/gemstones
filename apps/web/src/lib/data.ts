@@ -180,7 +180,48 @@ export type InvestmentPackage = {
   features: string[];
 };
 
-export const investmentPackages: InvestmentPackage[] = [];
+export const investmentPackages: InvestmentPackage[] = [
+  {
+    name: "Collector Stone Vault",
+    tier: "Entry Allocation",
+    minimum: "$25,000",
+    horizon: "12 – 24 months",
+    targetReturn: "11% – 15% p.a.",
+    features: [
+      "Single-parcel Emerald, Sapphire, or VVS1 Diamond",
+      "GIA / IGI laboratory certification dossier",
+      "Insured international vault custody",
+      "Priority access to community stone releases",
+    ],
+  },
+  {
+    name: "Rare Colored Stone Syndicate",
+    tier: "Institutional Favorite",
+    minimum: "$100,000",
+    horizon: "24 – 36 months",
+    targetReturn: "15% – 22% p.a.",
+    highlight: true,
+    features: [
+      "Curated portfolio of unheated Rubies & Sandawana Emeralds",
+      "Independent SSEF / GRS + GIA dual certification",
+      "Dedicated portfolio advisor & quarterly valuation",
+      "Structured institutional liquidity & buy-back option",
+    ],
+  },
+  {
+    name: "Sovereign & Family Office Reserve",
+    tier: "Bespoke Custody",
+    minimum: "$500,000+",
+    horizon: "36 – 60 months",
+    targetReturn: "Custom Mandate",
+    features: [
+      "Bespoke rare gemstone & physical gold bullion mix",
+      "Segregated Geneva / Zurich / Dubai vaulting",
+      "Direct parcel inspection & cutting-partner syndication",
+      "Private executive briefings & audit access",
+    ],
+  },
+];
 
 export const investmentProcess = [
   {
@@ -226,22 +267,22 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Aurelia's transparency and ethical sourcing from Zimbabwe are unmatched. Their diamonds and gold are of the highest quality.",
-    name: "Tapiwa Ndlovu",
-    role: "Private Investor",
-    location: "Harare, Zimbabwe",
+      "Bold Minerals's gemological documentation and emerald provenance are unmatched. Every stone in our allocation arrived with full independent lab grading.",
+    name: "Jonathan Vance",
+    role: "Private Collector & Investor",
+    location: "London, United Kingdom",
   },
   {
     quote:
-      "The diamond portfolio they curated for our family office has consistently outperformed our expectations.",
-    name: "Chenai Mupfumira",
+      "The colored gemstone portfolio they curated for our family office — particularly the unheated rubies and sapphires — has consistently outperformed expectations.",
+    name: "Elena Rostova",
     role: "Family Office Principal",
-    location: "Johannesburg, South Africa",
+    location: "Zurich, Switzerland",
   },
   {
     quote:
-      "From due diligence to allocation, every step felt institutional-grade. This is how precious-asset investing should work.",
-    name: "Kudakwashe Chikomo",
+      "From due diligence to vault allocation, every step felt institutional-grade. The investor community updates keep us informed ahead of every release.",
+    name: "Tariq Al-Hashimi",
     role: "Sovereign Fund Advisor",
     location: "Dubai, UAE",
   },
@@ -317,22 +358,22 @@ export type TeamMember = {
 };
 export const leadership: TeamMember[] = [
   {
-    name: "Tatenda Mpofu",
+    name: "Romio Charles Tembo",
     role: "Co-Founder & Chief Executive",
     bio: "A Zimbabwean entrepreneur with over 15 years of experience in precious metals and mining investments.",
-    initials: "TM",
+    initials: "RT",
   },
   {
-    name: "Rumbidzai Chikomo",
+    name: "Luckmore Chikove",
     role: "Co-Founder & Chief Investment Officer",
     bio: "A seasoned investment professional specializing in ethical sourcing and sustainable mining practices.",
-    initials: "RC",
+    initials: "LC",
   },
 ];
 
 export const communityHighlights = [
   {
-    title: "Aurelia Community",
+    title: "Bold Minerals Community",
     members: "Open to everyone",
     description: "A space for anyone interested in precious assets, from investors to collectors.",
   },

@@ -5,7 +5,7 @@ import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
 
 export const metadata: Metadata = {
   title: "Reset password",
-  description: "Reset your Aurelia account password.",
+  description: "Reset your Bold Minerals account password.",
 };
 
 export default function ForgotPasswordPage() {

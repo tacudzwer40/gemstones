@@ -4,23 +4,22 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
-  Wallet,
-  LineChart,
+  Gem,
   MessageSquare,
   Bell,
-  Settings,
+  Users,
   FileText,
 } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
+import type { PublicUser } from "@/lib/types";
 
 const nav = [
   { title: "Overview", href: "/dashboard", icon: LayoutDashboard },
-  { title: "Portfolio", href: "/dashboard", icon: Wallet },
-  { title: "Performance", href: "/dashboard", icon: LineChart },
-  { title: "Documents", href: "/dashboard", icon: FileText },
-  { title: "Messages", href: "/dashboard", icon: MessageSquare },
-  { title: "Notifications", href: "/dashboard", icon: Bell },
-  { title: "Settings", href: "/dashboard", icon: Settings },
+  { title: "Gemstone Catalog", href: "/products?category=gemstones", icon: Gem },
+  { title: "Community & Updates", href: "/community", icon: Users },
+  { title: "Private Messages", href: "/dashboard#messages", icon: MessageSquare },
+  { title: "Official Updates", href: "/dashboard#updates", icon: Bell },
+  { title: "Request Allocation", href: "/investment/request", icon: FileText },
 ];
 
 export default function DashboardLayout({
@@ -31,29 +30,38 @@ export default function DashboardLayout({
   const [authorized, setAuthorized] = useState<boolean | null>(null);
 
   useEffect(() => {
-    const email = localStorage.getItem("userEmail");
-    const banned = JSON.parse(localStorage.getItem("bannedUsers") || "[]");
-
-    if (!email) {
-      window.location.href = "/login";
-    } else if (banned.includes(email.toLowerCase().trim())) {
-      window.location.href = "/banned";
-    } else {
-      setAuthorized(true);
-    }
+    fetch("/api/auth/session")
+      .then(async (res) => {
+        const data = (await res.json().catch(() => ({}))) as {
+          user?: PublicUser | null;
+          banned?: boolean;
+        };
+        if (res.status === 403 && data.banned) {
+          window.location.href = "/banned";
+          return;
+        }
+        if (!data.user) {
+          window.location.href = "/login";
+          return;
+        }
+        setAuthorized(true);
+      })
+      .catch(() => {
+        window.location.href = "/login";
+      });
   }, []);
 
   if (authorized === null) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-obsidian text-gold text-lg">
-        Validating session...
+        Validating secure session...
       </div>
     );
   }
 
   return (
-    <div className="container-luxe grid gap-8 pt-32 pb-24 lg:grid-cols-[260px_1fr]">
-      <aside className="hidden h-fit flex-col gap-2 rounded-3xl glass p-4 lg:flex lg:sticky lg:top-28">
+    <div className="container-luxe grid gap-8 pt-24 pb-24 lg:grid-cols-[260px_1fr]">
+      <aside className="hidden h-fit flex-col gap-2 rounded-3xl glass p-4 lg:flex lg:sticky lg:top-24">
         <div className="px-3 py-2">
           <Logo />
         </div>

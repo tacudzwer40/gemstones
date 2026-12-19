@@ -4,14 +4,14 @@ import { LegalContent, type LegalSection } from "@/components/layout/legal-conte
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Aurelia collects, uses and protects your personal data.",
+  description: "How Bold Minerals collects, uses and protects your personal data.",
 };
 
 const sections: LegalSection[] = [
   {
     heading: "1. Introduction",
     body: [
-      "This Privacy Policy explains how Aurelia Gold & Gemstones (\"we\", \"us\") collects, uses, discloses and safeguards your information when you use our website and services. By using our platform, you consent to the practices described here.",
+      "This Privacy Policy explains how Bold Minerals Gold & Gemstones (\"we\", \"us\") collects, uses, discloses and safeguards your information when you use our website and services. By using our platform, you consent to the practices described here.",
     ],
   },
   {
@@ -42,7 +42,7 @@ const sections: LegalSection[] = [
   {
     heading: "6. Your rights",
     body: [
-      "Depending on your jurisdiction, you may have rights to access, correct, delete or restrict processing of your personal data. To exercise these rights, contact us at invest@aurelia.example.",
+      "Depending on your jurisdiction, you may have rights to access, correct, delete or restrict processing of your personal data. To exercise these rights, contact us at invest@bold minerals.example.",
     ],
   },
   {

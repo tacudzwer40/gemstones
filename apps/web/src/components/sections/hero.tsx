@@ -2,16 +2,23 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { GoldParticles } from "@/components/effects/gold-particles";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { stats } from "@/lib/data";
-import { site } from "@/lib/site";
 
-export function Hero() {
+export function Hero({
+  badge = "Certified Gemstones & Precious Assets · Global Investors",
+  title = "Investing in the Earth's rarest stones",
+  subtitle = "Discover rare emeralds, unheated rubies, royal sapphires, certified diamonds, and investment-grade bullion — ethically sourced, independently graded, and curated for international investors.",
+}: {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+}) {
   return (
-    <section className="relative flex min-h-dvh items-center overflow-hidden pt-28">
+    <section className="relative flex min-h-[88dvh] items-center overflow-hidden pt-20">
       {/* Background layers */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,55,0.14),_transparent_55%)]" />
@@ -28,7 +35,7 @@ export function Hero() {
             transition={{ duration: 0.7 }}
           >
             <Badge variant="gold">
-              <Sparkles className="size-3.5" /> Trusted since 2009 · 
+              <Sparkles className="size-3.5" /> {badge}
             </Badge>
           </motion.div>
 
@@ -38,8 +45,14 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="font-serif text-4xl font-semibold leading-[1.05] text-ivory sm:text-6xl lg:text-7xl"
           >
-            Investing in the Earth&apos;s{" "}
-            <span className="text-gold-gradient">rarest assets</span>
+            {title.includes("rarest") ? (
+              <>
+                {title.split("rarest")[0]}
+                <span className="text-gold-gradient">rarest{title.split("rarest")[1]}</span>
+              </>
+            ) : (
+              title
+            )}
           </motion.h1>
 
           <motion.p
@@ -48,9 +61,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="max-w-xl text-lg leading-relaxed text-ivory-dim"
           >
-            {site.fullName} connects international investors with ethically sourced
-            raw gold and certified diamonds from Zimbabwe — held in allocated, fully insured vaults
-            with institutional-grade transparency.
+            {subtitle}
           </motion.p>
 
           <motion.div
@@ -60,12 +71,17 @@ export function Hero() {
             className="flex flex-wrap items-center gap-4"
           >
             <Button asChild size="lg">
-              <Link href="/investment">
-                Explore opportunities <ArrowRight className="size-4" />
+              <Link href="/products?category=gemstones">
+                Explore gemstone collection <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="emerald">
+              <Link href="/community">
+                <Users className="size-4" /> Join investor community
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/products">View the collection</Link>
+              <Link href="/investment/request">Request allocation</Link>
             </Button>
           </motion.div>
 
@@ -75,13 +91,12 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.45 }}
             className="flex items-center gap-3 text-sm text-ivory-dim"
           >
-            <ShieldCheck className="size-5 text-emerald-light" />
-            Allocated &amp; insured · Ethically sourced from Zimbabwe · OECD compliant
+            <ShieldCheck className="size-5 text-emerald-light shrink-0" />
+            GIA / IGI / SSEF Certified · Insured International Vaults · Available Worldwide (Excl. Africa)
           </motion.div>
         </div>
 
         <div className="relative w-full">
-          {/* Static minerals video placed beneath the statistics cards, covering the full stats area */}
           <div aria-hidden className="absolute -inset-16 z-0 hidden lg:block opacity-40 pointer-events-none">
             <video
               src="/minerals.webm"
@@ -91,7 +106,7 @@ export function Hero() {
               playsInline
               aria-hidden
               className="w-full h-full object-cover scale-[1.80]"
-              />
+            />
           </div>
 
           <motion.div
@@ -115,7 +130,7 @@ export function Hero() {
             ))}
           </motion.div>
         </div>
-        </div>
+      </div>
     </section>
   );
 }

@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 };
 
 const timeline = [
-  { year: "2009", title: "The beginning", body: "Aurelia is founded in Mutare, Zimbabwe by two Zimbabwean entrepreneurs, trading ethically sourced gold from local Mutare fields." },
+  { year: "2009", title: "The beginning", body: "Bold Minerals is founded in Mutare, Zimbabwe by two Zimbabwean entrepreneurs, trading ethically sourced gold from local Mutare fields." },
   { year: "2013", title: "First vault partnership", body: "We establish allocated, insured storage with an accredited regional and London vault." },
   { year: "2016", title: "Gemstone division", body: "Our gemology desk launches, specializing in certified diamonds sourced cleanly from Zimbabwe." },
   { year: "2019", title: "International expansion", body: "Offices open to serve investors across Africa, Europe, and the Gulf." },
   { year: "2022", title: "Mining partnerships", body: "Direct offtake partnerships in Zimbabwe give investors access to institutional opportunities." },
-  { year: "2026", title: "A global house", body: "Aurelia manages $2.4B in assets for 12,400+ investors globally." },
+  { year: "2026", title: "A global house", body: "Bold Minerals manages $2.4B in assets for 12,400+ investors globally." },
 ];
 
 export default function StoryPage() {

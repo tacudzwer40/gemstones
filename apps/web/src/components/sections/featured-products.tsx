@@ -4,22 +4,27 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { ProductCard } from "@/components/products/product-card";
 import { Button } from "@/components/ui/button";
-import { products, type ProductCategory } from "@/lib/data";
+import type { StoneCategory, StoneRecord } from "@/lib/types";
 
 export function FeaturedProducts({
+  stones,
   category,
   eyebrow,
   title,
   description,
   href,
 }: {
-  category: ProductCategory;
+  stones: StoneRecord[];
+  category: StoneCategory;
   eyebrow: string;
   title: React.ReactNode;
   description: string;
   href: string;
 }) {
-  const items = products.filter((p) => p.category === category).slice(0, 3);
+  const items = stones
+    .filter((p) => p.published && p.category === category)
+    .sort((a, b) => Number(b.featured) - Number(a.featured))
+    .slice(0, 3);
 
   return (
     <section className="container-luxe py-24">

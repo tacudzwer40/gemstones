@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "News & Insights",
-  description: "Market analysis, company news and collector insights from Aurelia.",
+  description: "Market analysis, company news and collector insights from Bold Minerals.",
 };
 
 export default function NewsPage() {

@@ -1,10 +1,10 @@
 export const site = {
-  name: "Aurelia",
-  fullName: "Aurelia Gold & Diamonds",
+  name: "Bold Minerals",
+  fullName: "Bold Minerals Gold & Diamonds",
   tagline: "Investing in Zimbabwe's Rarest Assets",
   description:
-    "Aurelia is a Zimbabwe-based raw gold and diamond investment house connecting clients with ethically sourced precious assets from Mutare and beyond.",
-  url: "https://aurelia-invest.example",
+    "Bold Minerals is a Zimbabwe-based raw gold and diamond investment house connecting clients with ethically sourced precious assets from Mutare and beyond.",
+  url: "https://boldminerals.example",
   email: "",
   address: "Mutare, Zimbabwe",
 } as const;
@@ -22,25 +22,26 @@ export const mainNav: NavItem[] = [
       { title: "Our Story", href: "/about/story", description: "From a single mine to a global house" },
       { title: "Mission", href: "/about/mission", description: "The purpose that drives us" },
       { title: "Vision", href: "/about/vision", description: "Where we are heading" },
-      { title: "Leadership", href: "/about/leadership", description: "The people behind Aurelia" },
+      { title: "Leadership", href: "/about/leadership", description: "The people behind Bold Minerals" },
       { title: "Our Mines", href: "/mines", description: "Ethically operated gold & diamond mines" },
     ],
   },
   {
-    title: "Products",
+    title: "Stones",
     href: "/products",
     children: [
-      { title: "All Products", href: "/products", description: "Browse the full catalogue" },
-      { title: "Gold", href: "/products?category=gold", description: "Raw gold bars, melted gold, and gold ore" },
-      { title: "Diamonds", href: "/products?category=gemstones", description: "Zimbabwean diamonds" },
-      { title: "Certificates", href: "/certificates", description: "Assay & authenticity certificates" },
+      { title: "All Stones & Assets", href: "/products", description: "Browse the full certified showcase" },
+      { title: "Gemstones", href: "/products?category=gemstones", description: "Emeralds, diamonds, rubies, sapphires & tanzanite" },
+      { title: "Gold", href: "/products?category=gold", description: "Investment bullion bars, nuggets & gold dust" },
+      { title: "Certificates", href: "/certificates", description: "GIA, IGI & assay certificates" },
     ],
   },
   {
     title: "Invest",
-    href: "/investment/request",
+    href: "/investment",
     children: [
-      { title: "Request Investment", href: "/investment/request", description: "Start your investment journey" },
+      { title: "Investment Tiers", href: "/investment", description: "Curated gemstone & bullion allocations" },
+      { title: "Request Allocation", href: "/investment/request", description: "Submit an investor inquiry" },
     ],
   },
   {

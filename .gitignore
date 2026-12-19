@@ -25,3 +25,10 @@ yarn-error.log*
 # editor
 .vscode/
 .idea/
+
+# local runtime store
+.data/
+
+# Aider Studio (auto-added)
+REPO_MAP.md
+.aider/

@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
 import { ProductsExplorer } from "@/components/products/products-explorer";
 import { CTA } from "@/components/sections/cta";
-import type { ProductCategory } from "@/lib/data";
+import { readDb } from "@/lib/server/store";
+import type { StoneCategory } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Products",
+  title: "Gemstones & Precious Assets",
   description:
-    "Browse investment-grade gold and certified diamonds — raw gold bars, melted gold, and raw diamonds, all ethically sourced from Zimbabwe.",
+    "Explore certified investment gemstones — emeralds, diamonds, rubies, sapphires, tanzanite — and physical gold bullion.",
 };
 
 export default async function ProductsPage({
@@ -16,24 +19,27 @@ export default async function ProductsPage({
   searchParams: Promise<{ category?: string }>;
 }) {
   const { category } = await searchParams;
-  const initial: "all" | ProductCategory =
+  const initial: "all" | StoneCategory =
     category === "gold" || category === "gemstones" ? category : "all";
+
+  const db = readDb();
+  const stones = db.stones.filter((s) => s.published);
 
   return (
     <>
       <PageHero
-        eyebrow="Products"
-        breadcrumbs={[{ label: "Products" }]}
+        eyebrow="Certified Collection"
+        breadcrumbs={[{ label: "Stones" }]}
         title={
           <>
-            The <span className="text-gold-gradient">collection</span>
+            Rare <span className="text-gold-gradient">gemstones &amp; assets</span>
           </>
         }
-        description="Every asset is ethically sourced from Zimbabwe, independently certified, and available for allocation or purchase."
+        description="Every stone is independently graded, ethically sourced, and curated for international collectors and institutional investors."
       />
 
       <section className="container-luxe py-8">
-        <ProductsExplorer initial={initial} />
+        <ProductsExplorer stones={stones} initial={initial} />
       </section>
 
       <CTA />

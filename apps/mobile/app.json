@@ -1,13 +1,26 @@
 {
   "expo": {
-    "name": "Aurelia Mobile",
+    "name": "Bold Minerals Admin",
     "slug": "aurelia-mobile",
     "scheme": "aurelia",
+    "version": "1.0.0",
     "platforms": ["ios", "android"],
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
     "assetBundlePatterns": ["**/*"],
-    "ios": { "supportsTablet": true },
-    "android": { "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png" } }
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.boldminerals.admin"
+    },
+    "android": {
+      "package": "com.boldminerals.admin",
+      "versionCode": 1,
+      "permissions": ["INTERNET"],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
+    }
   }
 }

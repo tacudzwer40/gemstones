@@ -7,7 +7,7 @@ import { leadership } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Leadership",
-  description: "Meet the leadership team behind Aurelia Gold & Gemstones.",
+  description: "Meet the leadership team behind Bold Minerals Gold & Gemstones.",
 };
 
 export default function LeadershipPage() {
@@ -18,7 +18,7 @@ export default function LeadershipPage() {
         breadcrumbs={[{ label: "About", href: "/about" }, { label: "Leadership" }]}
         title={
           <>
-            The people behind <span className="text-gold-gradient">Aurelia</span>
+            The people behind <span className="text-gold-gradient">Bold Minerals</span>
           </>
         }
         description="Decades of combined expertise in raw gold and diamond trading, gemology, mining, and finance."

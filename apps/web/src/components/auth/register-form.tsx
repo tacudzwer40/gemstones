@@ -1,20 +1,29 @@
 "use client";
 
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FormField, Input } from "@/components/ui/field";
+import { isAfricanCountryInput } from "@/lib/geo";
+import type { PublicUser } from "@/lib/types";
 
 const schema = z
   .object({
     firstName: z.string().min(2, "Enter your first name"),
     lastName: z.string().min(2, "Enter your last name"),
     email: z.string().email("Enter a valid email"),
-    country: z.string().min(2, "Enter your country"),
+    country: z
+      .string()
+      .min(2, "Enter your country")
+      .refine((val) => !isAfricanCountryInput(val), {
+        message: "Service is unavailable in African countries.",
+      }),
     password: z.string().min(8, "Password must be at least 8 characters"),
     confirm: z.string(),
+    joinCommunity: z.boolean().optional(),
     terms: z.literal(true, { message: "You must accept the terms" }),
   })
   .refine((d) => d.password === d.confirm, {
@@ -25,45 +34,63 @@ const schema = z
 type FormValues = z.infer<typeof schema>;
 
 export function RegisterForm() {
+  const [serverError, setServerError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting, isSubmitSuccessful },
-  } = useForm<FormValues>({ resolver: zodResolver(schema) });
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { joinCommunity: true },
+  });
 
   async function onSubmit(values: FormValues) {
-    await new Promise((r) => setTimeout(r, 900));
-    localStorage.setItem("userEmail", values.email);
-    console.info("Register", values.email);
-    const adminEmails = [
-      "admin1@aurelia.com",
-      "admin2@aurelia.com",
-      "admin1@aurelia.example",
-      "admin2@aurelia.example"
-    ];
-    if (adminEmails.includes(values.email.toLowerCase().trim())) {
-      console.info("Admin registration", values.email);
-      window.location.href = "/admin";
-    } else {
-      console.info("User registration", values.email);
-      window.location.href = "/dashboard";
-    }
-  }
+    setServerError(null);
+    const res = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        firstName: values.firstName,
+        lastName: values.lastName,
+        email: values.email,
+        country: values.country,
+        password: values.password,
+        joinCommunity: values.joinCommunity !== false,
+      }),
+    });
 
-  if (isSubmitSuccessful) {
-    return (
-      <div className="flex flex-col items-center gap-4 text-center">
-        <CheckCircle2 className="size-12 text-emerald-light" />
-        <h3 className="font-serif text-xl font-semibold text-ivory">Check your inbox</h3>
-        <p className="text-sm text-ivory-dim">
-          We&apos;ve sent a verification link to confirm your email and activate your account.
-        </p>
-      </div>
-    );
+    const data = (await res.json().catch(() => ({}))) as {
+      user?: PublicUser;
+      error?: string;
+      banned?: boolean;
+      code?: string;
+    };
+
+    if (res.status === 403 && data.banned) {
+      window.location.href = "/banned";
+      return;
+    }
+
+    if (res.status === 451 || data.code === "GEO_RESTRICTED") {
+      window.location.href = "/restricted";
+      return;
+    }
+
+    if (!res.ok || !data.user) {
+      setServerError(data.error || "Unable to create account.");
+      return;
+    }
+
+    window.location.href = values.joinCommunity !== false ? "/community" : "/dashboard";
   }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5 text-left">
+      {serverError && (
+        <div className="rounded-xl border border-rose-400/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+          {serverError}
+        </div>
+      )}
       <div className="grid gap-5 sm:grid-cols-2">
         <FormField label="First name" htmlFor="firstName" error={errors.firstName?.message}>
           <Input id="firstName" placeholder="Jane" {...register("firstName")} />
@@ -75,7 +102,7 @@ export function RegisterForm() {
       <FormField label="Email" htmlFor="email" error={errors.email?.message}>
         <Input id="email" type="email" placeholder="you@example.com" {...register("email")} />
       </FormField>
-      <FormField label="Country" htmlFor="country" error={errors.country?.message}>
+      <FormField label="Country (Worldwide, excl. Africa)" htmlFor="country" error={errors.country?.message}>
         <Input id="country" placeholder="United Kingdom" {...register("country")} />
       </FormField>
       <FormField label="Password" htmlFor="password" error={errors.password?.message}>
@@ -85,10 +112,15 @@ export function RegisterForm() {
         <Input id="confirm" type="password" placeholder="••••••••" {...register("confirm")} />
       </FormField>
       <label className="flex items-start gap-3 text-sm text-ivory-dim">
+        <input type="checkbox" className="mt-1 accent-gold" {...register("joinCommunity")} />
+        <span>
+          Join the Bold Minerals Investor Community to receive official stone drops and market updates.
+        </span>
+      </label>
+      <label className="flex items-start gap-3 text-sm text-ivory-dim">
         <input type="checkbox" className="mt-1 accent-gold" {...register("terms")} />
         <span>
-          I agree to the Terms of Service and Privacy Policy, and confirm I am an
-          eligible investor.
+          I agree to the Terms of Service and Privacy Policy, and confirm I reside outside African jurisdictions.
         </span>
       </label>
       {errors.terms && <p className="-mt-3 text-xs text-rose-400">{errors.terms.message}</p>}

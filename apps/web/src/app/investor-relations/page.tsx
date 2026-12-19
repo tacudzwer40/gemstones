@@ -9,7 +9,7 @@ import { stats } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Investor Relations",
-  description: "Reports, governance and performance for Aurelia investors.",
+  description: "Reports, governance and performance for Bold Minerals investors.",
 };
 
 const reports = [

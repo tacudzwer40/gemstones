@@ -6,7 +6,7 @@ import { CTA } from "@/components/sections/cta";
 
 export const metadata: Metadata = {
   title: "Licenses",
-  description: "Regulatory licenses and permits held by Aurelia Gold & Gemstones.",
+  description: "Regulatory licenses and permits held by Bold Minerals Gold & Gemstones.",
 };
 
 const licenses = [

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { products, news } from "@/lib/data";
+import { readDb } from "@/lib/server/store";
+
+export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -33,12 +35,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1 : 0.7,
   }));
 
-  const productRoutes = products.map((p) => ({
-    url: `${site.url}/products/${p.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const db = readDb();
+  const productRoutes = db.stones
+    .filter((s) => s.published)
+    .map((p) => ({
+      url: `${site.url}/products/${p.slug}`,
+      lastModified: new Date(p.updatedAt),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    }));
 
   return [...routes, ...productRoutes];
 }

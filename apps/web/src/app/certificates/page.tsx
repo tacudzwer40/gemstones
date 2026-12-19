@@ -7,7 +7,7 @@ import { CTA } from "@/components/sections/cta";
 
 export const metadata: Metadata = {
   title: "Certificates",
-  description: "Assay and authenticity certificates backing every Aurelia asset.",
+  description: "Assay and authenticity certificates backing every Bold Minerals asset.",
 };
 
 const certs = [

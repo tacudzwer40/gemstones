@@ -8,7 +8,7 @@ import { faqs } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "FAQs",
-  description: "Answers to common questions about investing with Aurelia.",
+  description: "Answers to common questions about investing with Bold Minerals.",
 };
 
 export default function FaqsPage() {

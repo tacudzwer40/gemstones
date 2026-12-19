@@ -7,6 +7,6 @@ export class HealthController {
   @Get()
   @ApiOperation({ summary: 'API health check' })
   health() {
-    return { status: 'ok', service: 'aurelia-api' };
+    return { status: 'ok', service: 'bold-minerals-api' };
   }
 }
